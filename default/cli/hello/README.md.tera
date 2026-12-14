@@ -1,0 +1,3 @@
+# {{ project_name }}
+
+Run the greeting with `easypp run` and its test with `easypp test`.
