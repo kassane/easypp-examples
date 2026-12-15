@@ -13,6 +13,19 @@ src/bin/roll.cpp                command-line client
 src/tests/dice_test.cpp         protocol tests with an in-memory stream
 ```
 
+## Build on the host
+
+```sh
+easypp build --binaries
+easypp test
+```
+
+These commands build the user-space client and test the protocol without
+loading the module. With matching kernel headers installed, `easypp build`
+also builds `build/kernel-module/<kernel-release>/easypp_d20.ko`.
+Running the client requires the device. Use QEMU to try it without
+loading a module on your host.
+
 ## Try it in QEMU
 
 From this directory, point easypp to a
@@ -28,7 +41,3 @@ easypp builds the module and client, loads the module inside the guest,
 runs the client, and unloads the module. The console shows three d20 rolls.
 The same invocation checks that the rolls are in range by requiring the client
 to exit successfully.
-
-On a Linux host with matching kernel headers, `easypp build` produces both
-the native kernel module and the native client. `easypp test` runs the C++
-library tests without requiring a loaded module.

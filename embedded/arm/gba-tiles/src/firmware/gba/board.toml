@@ -1,0 +1,12 @@
+description = "Game Boy Advance (ARM7TDMI)"
+toolchain = "clang"
+triple = "armv4t-none-unknown-eabi"
+startup = "external"
+linker_script = "/usr/lib/libgba/rt/gba_cart.ld"
+cflags = ["-mthumb", "-mfpu=none", "-fhosted", "-idirafter", "/usr/include"]
+ldflags = [
+  "/usr/lib/liblibgba-rt.a",
+  "/usr/lib/liblibgba-libc.a",
+]
+outputs = [{ format = "binary", extension = "gba" }]
+run = { command = ["mgba", "{gba}"] }
