@@ -1,0 +1,9 @@
+description = "Nintendo Entertainment System (NES, NROM mapper)"
+toolchain = "clang"
+triple = "mos-nes-nrom"
+startup = "external"
+# -nostdlib drops the libraries the mos clang driver adds by default; the
+# crt0 object carries the NES reset vector and linker-script symbols.
+ldflags = ["-l:crt0.o", "-lcrt", "-lc"]
+outputs = [{ format = "copy", extension = "nes" }]
+run = { command = ["Mesen", "{nes}"] }
