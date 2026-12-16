@@ -1,0 +1,6 @@
+description = "Commodore 64"
+toolchain = "clang"
+triple = "mos-c64"
+startup = "driver"
+outputs = [{ format = "copy", extension = "prg" }]
+run = { command = ["x64sc", "-autostart", "{prg}"] }

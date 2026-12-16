@@ -1,0 +1,6 @@
+description = "Atari 8-bit DOS"
+toolchain = "clang"
+triple = "mos-atari8-dos"
+startup = "driver"
+outputs = [{ format = "copy", extension = "xex" }]
+run = { command = ["atari800", "-run", "{xex}"] }

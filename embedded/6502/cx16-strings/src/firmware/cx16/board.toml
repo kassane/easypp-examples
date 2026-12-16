@@ -1,0 +1,6 @@
+description = "Commander X16"
+toolchain = "clang"
+triple = "mos-cx16"
+startup = "driver"
+outputs = [{ format = "copy", extension = "prg" }]
+run = { command = ["x16emu", "-prg", "{prg}", "-run"] }
