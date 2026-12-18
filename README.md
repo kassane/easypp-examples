@@ -31,3 +31,14 @@ can use `project_name`, `clang_format`, and `clang_tidy`.
 Original examples are MIT licensed. Imported examples retain their
 upstream licenses, including the notices in
 [KMines](desktop/kf6/kmines/LICENSES) and [VTE](desktop/gtk/vte/COPYING.README).
+
+## Package providers
+
+The following projects declare packages directly in `easypp.conf`.
+
+| Project | Demonstrates |
+| --- | --- |
+| [Conan JSON message](packages/conan/json-message) | A versioned header-only dependency |
+| [vcpkg table](packages/vcpkg/fmt-table) | Linking the fmt port |
+| [Spack checksum](packages/spack/zlib-checksum) | Checking a CRC32 using a Spack environment |
+| [MXE Windows version](packages/mxe/windows-version) | Cross-compiling a Windows executable with zlib |
