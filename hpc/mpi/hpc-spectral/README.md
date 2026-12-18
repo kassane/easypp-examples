@@ -18,13 +18,13 @@ the example works with both serial and MPI-enabled HDF5.
 Inside a Slurm allocation, run `easypp run --release -- 103 257 heat.h5`.
 Easypp can discover the visible FFTW and HDF5 modules and provision xxHash
 through EasyBuild if the compatible recipe is unique and its dependencies are
-installed. It records the choices in `hpc.conf`. Use the following profile
+installed. It records the choices in `easypp.lock`. Use the following profile
 to request a Slurm allocation from a login node or pin module versions.
 
-For the `2023b` stack, save the following as `hpc.conf` in this directory.
+For the `2023b` stack, save the following as `easypp.conf` in this directory.
 
 ```toml
-[lmod]
+[environment.hpc.lmod]
 modules = [
   "toolchain/gompi/2023b",
   "numlib/FFTW/3.3.10-GCC-13.2.0",
@@ -32,10 +32,10 @@ modules = [
   "tools/xxHash/0.8.2-GCCcore-13.2.0",
 ]
 
-[easybuild]
+[environment.hpc.easybuild]
 recipes = ["xxHash-0.8.2-GCCcore-13.2.0.eb"]
 
-[slurm]
+[environment.hpc.slurm]
 partition = "interactive"
 qos = "debug"
 nodes = 2
@@ -44,10 +44,10 @@ cpus_per_task = 2
 time = "00:15:00"
 ```
 
-With the site's EasyBuild available in the compute environment, run:
+With EasyBuild available on the compute nodes, run the following command.
 
 ```sh
-easypp run --release -- 103 257 heat.h5
+easypp run --release --environment hpc -- 103 257 heat.h5
 ```
 
 Lmod loads FFTW and HDF5 from the site stack. If the requested xxHash module
@@ -62,7 +62,8 @@ checksum attribute.
 
 ## Run locally
 
-Install the MPI, FFTW, HDF5, and xxHash development libraries and run without
-`hpc.conf` for one rank. To test multiple ranks outside Slurm, run
-`easypp build --release` followed by
+Install the MPI, FFTW, HDF5, and xxHash development libraries. For one rank,
+run `easypp run --release --environment local --backend local`.
+To test multiple ranks outside Slurm, run
+`easypp build --release --environment local` followed by
 `mpirun -n 4 ./build/release/bin/spectral 103 257 heat.h5`.

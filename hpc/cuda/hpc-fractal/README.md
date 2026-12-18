@@ -4,11 +4,11 @@ MPI divides the image into contiguous row ranges and gathers the result on
 rank zero. Each rank computes escape iterations with a CUDA kernel and colors
 its pixels with OpenMP. Rank zero writes a binary PPM image.
 
-On Iris, make easypp available on `PATH`. Save these settings in `hpc.conf`
+On Iris, make easypp available on `PATH`. Save these settings in `easypp.conf`
 in this directory to request an interactive GPU allocation.
 
 ```toml
-[slurm]
+[environment.hpc.slurm]
 partition = "interactive"
 qos = "debug"
 constraint = "gpu"
@@ -22,18 +22,18 @@ time = "00:05:00"
 Run from this directory on the login node or from an existing allocation.
 
 ```sh
-easypp run --release -- 1600 1000 mandelbrot.ppm
+easypp run --release --environment hpc -- 1600 1000 mandelbrot.ppm
 ```
 
 The allocation provides two MPI ranks and two OpenMP threads per rank on one
 node. easypp builds on one compute task and launches the executable across
-the allocation. You can list the CUDA and Open MPI modules under `[lmod]` in
+the allocation. You can list the CUDA and Open MPI modules under `[environment.hpc.lmod]` in
 the same file. With Lmod initialized and a compatible stack visible, easypp
 can discover those modules automatically.
 
 Both ranks share the allocated GPU for this small smoke test. When a
 rank sees several GPUs, it selects one by its rank on the node. Slurm controls
-which GPUs each rank can see. Set `nodes = 2` in `hpc.conf` to request two
+which GPUs each rank can see. Set `nodes = 2` in `easypp.conf` to request two
 nodes and four ranks, with one GPU reserved per node.
 
 With no program arguments, the example writes a 1024 by 768 image to

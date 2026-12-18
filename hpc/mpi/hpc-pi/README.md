@@ -7,19 +7,22 @@ small first example for checking that MPI compiles, links, and launches.
 
 On a machine with MPI development files, run a single rank with
 `easypp run --release`. Inside a Slurm allocation, the same command uses
-the allocated task count. On a Slurm login node, save this as `hpc.conf`
+the allocated task count. On a Slurm login node, save this as `easypp.conf`
 to request four tasks on one node.
 
 ```toml
-[slurm]
+[environment.hpc.slurm]
 tasks_per_node = 4
 time = "00:02:00"
 ```
 
-Add your site's partition or QoS if required. To try multiple ranks locally
+Add your site's partition or QoS if required. Use
+`easypp run --release --environment hpc` from the login node.
+
+To try multiple ranks locally
 with an MPI launcher, use these commands.
 
 ```sh
-easypp build --release
+easypp build --release --environment local
 mpirun -n 4 ./build/release/bin/pi
 ```

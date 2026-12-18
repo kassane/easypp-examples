@@ -17,9 +17,10 @@ easypp run --release -- 103 200
 
 The arguments are the number of interior cells and time steps. With four
 ranks, 103 cells exercise uneven partitioning. The defaults are 1027 cells
-and 100 steps. For a login-node run, use the same `hpc.conf` resource
-settings as the [pi example](../hpc-pi). For local testing, build with
-`easypp build --release` and launch with
+and 100 steps. For a login-node run, use the same `easypp.conf` resource
+settings as the [pi example](../hpc-pi) and select `--environment hpc`.
+For local testing, build with
+`easypp build --release --environment local` and launch with
 `mpirun -n 4 ./build/release/bin/stencil 103 200`.
 
 See the [Open MPI reference for MPI_Sendrecv](https://docs.open-mpi.org/en/main/man-openmpi/man3/MPI_Sendrecv.3.html)
