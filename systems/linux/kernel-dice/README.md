@@ -34,7 +34,7 @@ an `arch/arm64/boot/Image` and `CONFIG_DEVTMPFS=y`. The guest uses devtmpfs
 to expose the device after the module registers it.
 
 ```sh
-easypp kernel-test --target aarch64-linux-gnu --kernel-build /path/to/kernel-build --program roll
+easypp test --target aarch64-linux-gnu --kernel-build /path/to/kernel-build --program roll
 ```
 
 easypp builds the module and client, loads the module inside the guest,

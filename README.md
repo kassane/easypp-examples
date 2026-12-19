@@ -1,15 +1,16 @@
 # Easypp example catalog
 
-Projects are organized as `type/library/project`. Use `easypp --search`
+Projects are organized as `type/library/project`. Use `easypp new --list`
 to list them, then choose one by its path:
 
 ```sh
-easypp --new desktop/qt/qt-tasks
+easypp new --example desktop/qt/qt-tasks
 cd qt-tasks
 easypp build
 ```
 
-`easypp --new` creates `default/cli/hello`. Each example’s README records
+`easypp new --example default/cli/hello` creates `./hello`.
+Each example’s README records
 its toolchain and library requirements.
 
 For cross-compilation, try the [Cortex-M ticker](embedded/arm/firmware-ticker)
