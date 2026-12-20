@@ -1,0 +1,4 @@
+Name: othersdk
+Description: Local visibility example
+Version: 1
+Cflags: -I${pcfiledir}/../include -fshort-enums

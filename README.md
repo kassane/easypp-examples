@@ -58,3 +58,14 @@ The following projects declare packages directly in `easypp.conf`.
 | [vcpkg table](packages/vcpkg/fmt-table) | Linking the fmt port |
 | [Spack checksum](packages/spack/zlib-checksum) | Checking a CRC32 using a Spack environment |
 | [MXE Windows version](packages/mxe/windows-version) | Cross-compiling a Windows executable with zlib |
+
+## Library visibility
+
+The [visibility examples](default/visibility) show which headers, compiler
+settings and link dependencies reach a C++ client. Start with
+[Private control](default/visibility/private-control), compare
+[Short enum](default/visibility/short-enum), then try
+[Moving an SDK](default/visibility/moved-sdk).
+
+All twelve projects build in their original form. Four include a deliberate
+mistake you can reproduce in a disposable copy.

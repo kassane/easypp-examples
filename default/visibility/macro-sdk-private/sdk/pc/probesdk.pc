@@ -1,0 +1,4 @@
+Name: probesdk
+Description: Local visibility example
+Version: 1
+Cflags: -I${pcfiledir}/../include -DPUBLIC_SETTING=42
