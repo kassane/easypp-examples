@@ -33,6 +33,21 @@ Original examples are MIT licensed. Imported examples retain their
 upstream licenses, including the notices in
 [KMines](desktop/kf6/kmines/LICENSES) and [VTE](desktop/gtk/vte/COPYING.README).
 
+## C++ documentation
+
+Each project below turns code from its tests into a guide. Follow the setup
+instructions in the linked README, run the command from that project and
+open `build/doc/html/index.html`.
+
+| Example | What to look for | Command |
+| --- | --- | --- |
+| [Life](desktop/gtk/life#documentation) | Doxygen follows a glider for 48 generations using snippets from the rule tests. | `easypp doc --config docs/Doxyfile` |
+| [Asio KV](networking/boost/asio-kv#protocol-manual-and-c-reference) | Sphinx explains the JSON protocol and Breathe links the guide to the C++ reference. | `easypp doc --config docs/conf.py` |
+| [Qt Tasks](desktop/qt/qt-tasks#qt-documentation) | QDoc connects Qt Test examples to the model's properties, slots and signals. | `easypp doc --config docs/tasks.qdocconf` |
+
+In Life and Qt Tasks, `easypp doc --tests` also builds a separate Doxygen
+reference in `build/doc-tests/html`. Use `easypp test` to run the cases.
+
 ## Package providers
 
 The following projects declare packages directly in `easypp.conf`.
