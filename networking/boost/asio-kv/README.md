@@ -27,3 +27,22 @@ easypp run kv_client -- get name
 printf 'set a 1\nkeys\nsize\n' | build/debug/bin/kv_client
 easypp test
 ```
+
+## Protocol manual and C++ reference
+
+Install Doxygen on `PATH`. From the project root, create a Python environment
+with Sphinx and Breathe and build the manual.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install sphinx breathe
+easypp doc --config docs/conf.py
+```
+
+Open `build/doc/html/index.html`. The [walkthrough](docs/index.rst) includes
+the actual protocol test and links to the [C++ reference](docs/api.rst).
+Easypp extracts Doxygen XML and passes its location to [Breathe](docs/conf.py)
+through `EASYPP_DOXYGEN_XML`. You can build the manual without Boost or a
+running server. A missing C++ symbol produces a Sphinx warning and fails the
+documentation build.

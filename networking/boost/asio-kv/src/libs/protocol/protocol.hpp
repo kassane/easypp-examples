@@ -19,19 +19,31 @@
 
 namespace kv {
 
-// Answers one request line. Never throws: bad input gets an error reply.
+/// Apply one JSON request to the store and return a reply without a line ending.
+///
+/// Malformed requests and missing keys on lookup return an error object with
+/// `ok` set to false. Values written directly to the store must be valid JSON.
 std::string handle(Store& store, std::string_view request);
 
-// Request lines for the client. `value` is JSON text; anything that is not
-// valid JSON is sent as a JSON string.
+/// Build a set request, treating the value as JSON when possible.
+///
+/// If parsing fails, the original text becomes a JSON string.
 std::string make_set(const std::string& key, const std::string& value);
+
+/// Request a stored JSON value by key.
 std::string make_get(const std::string& key);
+
+/// Request deletion. The reply reports whether the key existed.
 std::string make_del(const std::string& key);
+
+/// Request the keys in sorted order.
 std::string make_keys();
+
+/// Request the current number of keys.
 std::string make_size();
 
-// Builds a request from words, e.g. {"set", "name", "\"Ada\""}. Returns an
-// empty string if the words are not a valid command.
+/// Encode a command and its arguments, returning an empty string for an
+/// unknown command or the wrong number of arguments.
 std::string make_request(const std::vector<std::string>& words);
 
 }
