@@ -20,3 +20,19 @@ easypp test                                            # rules, OpenMP == serial
 
 Window keys: Space play/pause, S or Right step, R random, G glider gun, C clear.
 Click or drag on the board to draw cells.
+
+## Documentation
+
+With Doxygen on `PATH`, run these commands from this directory.
+
+```sh
+easypp doc --config docs/Doxyfile
+easypp doc --tests
+```
+
+Open `build/doc/html/index.html` to follow a glider across the board. The
+`@mainpage` in [glider.dox](docs/glider.dox) pulls two `@snippet` blocks
+from [life_test.cpp](src/tests/life_test.cpp), so the guide shows the code
+that `easypp test` runs. Open `build/doc-tests/html/files.html` and choose
+`life_test.cpp` for the individual checks, including the comparison between
+OpenMP and serial execution. Generating either site needs no GTK installation.

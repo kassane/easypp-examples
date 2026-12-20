@@ -9,13 +9,14 @@ namespace life {
 
 enum class Pattern { Glider, Spaceship, RPentomino, Pulsar, GliderGun };
 
-// Rows of '#' (alive) and '.' (dead).
+/// Rows of '#' (alive) and '.' (dead).
 std::string_view picture(Pattern pattern);
 
-// Draws `pattern` with its top-left corner at (x, y), wrapping at the edges.
+/// Overlay the live cells of `pattern` at (x, y), wrapping at the edges.
+/// Dead cells in the pattern leave the board unchanged.
 void place(Grid& grid, Pattern pattern, int x, int y);
 
-// Makes each cell alive with probability `density`.
+/// Replace the board using `seed` and a probability `density` between zero and one.
 void randomize(Grid& grid, double density, std::uint32_t seed);
 
 }

@@ -6,6 +6,7 @@ using namespace life;
 
 namespace {
 
+// [advance]
 Grid run(Grid grid, int generations)
 {
     Grid next(grid.width(), grid.height());
@@ -15,7 +16,9 @@ Grid run(Grid grid, int generations)
     }
     return grid;
 }
+// [advance]
 
+/// A block stays still and a blinker returns to its original shape after two steps.
 void still_life_and_oscillator()
 {
     Grid block(8, 8);
@@ -34,7 +37,8 @@ void still_life_and_oscillator()
     CHECK(!turned.alive(2, 4) && !turned.alive(4, 4));
     CHECK(run(blinker, 2) == blinker);
 }
-
+// [orbit]
+/// A glider crosses both edges and returns to its starting position.
 void glider_moves_diagonally_and_wraps()
 {
     Grid start(12, 12);
@@ -46,7 +50,9 @@ void glider_moves_diagonally_and_wraps()
     // 48 generations move it 12 cells: once around the torus.
     CHECK(run(start, 48) == start);
 }
+// [orbit]
 
+/// Compare every cell and the population over 60 generations on an odd-sized board.
 void parallel_matches_serial()
 {
     Grid a(301, 177); // odd sizes so rows do not split evenly between threads
@@ -66,6 +72,7 @@ void parallel_matches_serial()
     CHECK(threads() >= 1);
 }
 
+/// Check seed populations and the three-generation period of a pulsar.
 void patterns_have_the_right_size()
 {
     Grid gun(40, 12);

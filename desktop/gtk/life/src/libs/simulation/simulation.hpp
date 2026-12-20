@@ -10,9 +10,11 @@
 
 namespace life {
 
-// Runs the game on its own std::thread, so the user interface never waits for
-// a generation. Each generation is itself computed by OpenMP threads.
-// All member functions are safe to call from any thread.
+/// Run a board on a worker thread, initially paused.
+///
+/// The worker computes each generation outside the lock. If the user edits
+/// the board during a step, the worker discards the result and starts again
+/// from the edited board. The window can read a snapshot in the meantime.
 class Simulation {
 public:
     Simulation(int width, int height);
@@ -23,17 +25,18 @@ public:
 
     void set_running(bool running);
     bool running() const;
-    // Advances one generation (useful while paused).
+    /// Queue one generation. Check generation() to see when the worker finishes.
     void step_once();
     void set_speed(double generations_per_second);
 
-    // Copies the current board into `out`.
+    /// Copy the most recent board into `out`.
     void read(Grid& out) const;
-    // Changes the board, e.g. to toggle a cell or load a pattern.
+    /// Modify the board under the lock. Keep the callback short and avoid
+    /// calling other methods of this simulation from inside it.
     void edit(const std::function<void(Grid&)>& change);
 
     std::uint64_t generation() const;
-    // Generations per second measured over the last half second.
+    /// Return the measured generations per second, updated about twice per second.
     double measured_rate() const;
 
 private:

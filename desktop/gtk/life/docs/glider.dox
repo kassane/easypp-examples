@@ -1,0 +1,23 @@
+/**
+ * @mainpage Following a glider around the board
+ *
+ * A glider has five live cells. Every four generations it moves one column
+ * right and one row down. On a 12 by 12 board it returns to its starting
+ * position after 48 generations because both edges wrap.
+ *
+ * @section advance Advancing the board
+ * Keep two grids. life::step() reads the old generation and writes every
+ * cell of the next one. Swap them after each step to reuse their storage.
+ * This is the helper from the rule tests.
+ *
+ * @snippet life_test.cpp advance
+ *
+ * @section orbit Checking the orbit
+ * life::place() seeds the same pattern at two different positions.
+ * Comparing whole grids catches a glider moving in the wrong direction
+ * even if its population stays at five.
+ *
+ * @snippet life_test.cpp orbit
+ *
+ * See life::Simulation for the worker thread used by the GTK window.
+ */
