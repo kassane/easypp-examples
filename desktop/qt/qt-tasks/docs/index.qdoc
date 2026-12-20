@@ -1,0 +1,33 @@
+/*!
+    \page index.html
+    \title Qt Tasks
+    \brief Follow a task from the input field to a saved list.
+
+    The window shows one row per \l Task in a \l TaskList. The model
+    depends only on Qt Core, so we can exercise it without opening a
+    window. Both examples below come from the Qt Test suite.
+
+    \section1 Add a task
+
+    When you click Add, the window passes the input text to
+    \l{TaskList::add()}. The model trims the title and emits
+    \l{TaskList::changed()}. A blank title produces no second signal.
+
+    \quotefromfile tasklist_test.cpp
+    \skipto void addsAndIgnoresBlankTitles()
+    \printuntil /^    }/
+
+    The window listens for that signal. It rebuilds the rows and displays
+    the number of tasks left using \l{TaskList::remaining} and
+    \l{TaskList::count}. Checking a row calls \l{TaskList::setDone()}.
+
+    \section1 Save and restore
+
+    Use \l{TaskList::toJson()} to save tasks in order. The model validates
+    the entire array before replacing its contents in \l{TaskList::fromJson()}.
+    The last two checks below show what happens when the input is an object
+    instead of an array.
+
+    \skipto void roundTripsJson()
+    \printuntil /^    }/
+*/

@@ -15,12 +15,14 @@ class WindowTest : public QObject {
     Q_OBJECT
 
 private slots:
+    /// Check that the About text and icon are available through the Qt resource system.
     void resourcesAreLinkedIn()
     {
         QVERIFY(MainWindow::aboutText().contains("easypp"));
         QVERIFY(QFile::exists(":/icons/app.svg"));
     }
 
+    /// Add and check off a task in the window, then compare the model and the count label.
     void addingThroughTheUi()
     {
         TaskList tasks;

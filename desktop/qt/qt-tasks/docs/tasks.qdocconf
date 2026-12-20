@@ -1,0 +1,12 @@
+project = Tasks
+outputformats = HTML
+headerdirs = ../src/libs/tasks
+sourcedirs = ../src/libs/tasks .
+headers.fileextensions = "*.hpp"
+includepaths = -I$QT_HEADERS -I$QT_HEADERS/QtCore
+exampledirs = ../src/tests
+navigation.homepage = "Qt Tasks"
+
+HTML.stylesheets = tasks.css
+HTML.headerstyles = "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" \
+                    "<link rel=\"stylesheet\" href=\"style/tasks.css\">\n"

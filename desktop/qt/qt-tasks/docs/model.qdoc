@@ -1,0 +1,46 @@
+/*!
+    \class Task
+    \inmodule Tasks
+    \brief A task title and its completion state.
+
+    TaskList::at() returns a reference to a task. Use TaskList::setDone()
+    to update the model and notify the window.
+*/
+
+/*!
+    \variable Task::title
+    The text shown in the list.
+*/
+
+/*!
+    \variable Task::done
+    Whether the task is complete. New tasks start unchecked.
+*/
+
+/*!
+    \class TaskList
+    \inmodule Tasks
+    \brief Keeps an ordered list of tasks and reports changes to the window.
+
+    The list starts empty. Use add() to append a title, setDone() to mark
+    a row complete and clearDone() to remove all completed rows at once.
+    The window listens to changed() and reads the count and remaining
+    properties after each update.
+*/
+
+/*!
+    \property TaskList::count
+    \brief The number of tasks, including completed ones.
+*/
+
+/*!
+    \property TaskList::remaining
+    \brief The number of tasks still to do.
+*/
+
+/*!
+    \fn void TaskList::changed()
+
+    Emitted after an edit or a successful import. A batch removal emits
+    one signal even when it removes several rows.
+*/

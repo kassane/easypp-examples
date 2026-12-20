@@ -10,6 +10,7 @@ class TaskListTest : public QObject {
     Q_OBJECT
 
 private slots:
+    /// Check that a trimmed title emits one signal and a blank title emits none.
     void addsAndIgnoresBlankTitles()
     {
         TaskList tasks;
@@ -21,6 +22,7 @@ private slots:
         QCOMPARE(changed.count(), 1);
     }
 
+    /// Remove completed tasks and check the number and order of the remaining rows.
     void tracksDoneTasks()
     {
         TaskList tasks;
@@ -34,6 +36,7 @@ private slots:
         QCOMPARE(tasks.at(1).title, QString("c"));
     }
 
+    /// Read both properties by name and invoke the clearDone slot through the meta-object.
     void propertiesWorkThroughTheMetaObject()
     {
         TaskList tasks;
@@ -47,6 +50,7 @@ private slots:
         QCOMPARE(tasks.count(), 1);
     }
 
+    /// Restore completion state from JSON and keep the list after an invalid import.
     void roundTripsJson()
     {
         TaskList tasks;

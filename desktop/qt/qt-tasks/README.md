@@ -18,3 +18,26 @@ easypp run tasks                                         # open the window
 easypp run tasks -- --smoke 2 --screenshot shot.png      # sample tasks, save, quit
 easypp test                                              # Qt Test, offscreen
 ```
+
+## Qt documentation
+
+Use Qt 6 QDoc (`qdoc6` or `qdoc`) and the Qt Core development headers.
+From this directory, tell QDoc where to find the Qt macros for properties,
+signals and slots.
+
+```sh
+export QT_HEADERS="$(pkg-config --variable=includedir Qt6Core)"
+easypp doc --config docs/tasks.qdocconf
+```
+
+If you use an SDK without pkg-config, set `QT_HEADERS` to the directory
+containing `QtCore`. Open `build/doc/html/index.html` to follow a task from
+the input field through JSON export and import. The [guide](docs/index.qdoc)
+quotes two Qt Test cases. The linked reference combines [model
+documentation](docs/model.qdoc) with comments on the
+[C++ methods](src/libs/tasks/tasklist.cpp).
+
+With Doxygen installed, run `easypp doc --tests` to generate a separate
+test reference. Open `build/doc-tests/html/annotated.html` and select
+`TaskListTest` or `WindowTest` to read the private slots. Use `easypp test`
+to execute them offscreen.
