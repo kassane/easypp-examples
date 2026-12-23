@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package weather;
+
+enum Condition {
+  CONDITION_UNSPECIFIED = 0;
+  CONDITION_SUNNY = 1;
+  CONDITION_RAINY = 2;
+  CONDITION_SNOWY = 3;
+}
+
+message Temperature {
+  double celsius = 1;
+}

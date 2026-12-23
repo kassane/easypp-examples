@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package weather;
+
+import "weather/units.proto";
+
+message Day {
+  string name = 1;
+  Condition condition = 2;
+  Temperature high = 3;
+}
+
+message Report {
+  string city = 1;
+  repeated Day days = 2;
+}

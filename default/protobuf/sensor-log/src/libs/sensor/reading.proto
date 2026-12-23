@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package sensor;
+
+message Reading {
+  string name = 1;
+  int32 value = 2;
+}
+
+message Log {
+  repeated Reading readings = 1;
+}

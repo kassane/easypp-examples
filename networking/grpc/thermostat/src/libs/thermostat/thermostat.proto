@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package home;
+
+message SetRequest {
+  string room = 1;
+  int32 celsius = 2;
+}
+
+message GetRequest {
+  string room = 1;
+}
+
+message Setting {
+  string room = 1;
+  int32 celsius = 2;
+}
+
+service Thermostat {
+  rpc Set(SetRequest) returns (Setting);
+  rpc Get(GetRequest) returns (Setting);
+}

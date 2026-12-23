@@ -59,6 +59,17 @@ The following projects declare packages directly in `easypp.conf`.
 | [Spack checksum](packages/spack/zlib-checksum) | Checking a CRC32 using a Spack environment |
 | [MXE Windows version](packages/mxe/windows-version) | Cross-compiling a Windows executable with zlib |
 
+## Protocol Buffers and gRPC
+
+These projects keep `.proto` files next to the code that uses them. The
+included header selects the generator, so they need no build configuration.
+
+| Project | Demonstrates |
+| --- | --- |
+| [Weather report](default/protobuf/weather-report) | C++ messages, schemas that import each other, and JSON output |
+| [Sensor log](default/protobuf/sensor-log) | C messages with protobuf-c behind a plain C interface |
+| [Thermostat](networking/grpc/thermostat) | A gRPC server, a client and a test that connects them |
+
 ## Library visibility
 
 The [visibility examples](default/visibility) show which headers, compiler
